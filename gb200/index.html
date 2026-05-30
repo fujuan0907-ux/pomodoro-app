@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GB200 NVL72 — 钱花在哪？</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0a0a12; display:flex; justify-content:center; align-items:center; min-height:100vh; overflow:hidden; font-family:system-ui,'PingFang SC','Microsoft YaHei',sans-serif; }
+  #stage { position:relative; width:1280px; height:720px; overflow:hidden; background:#0a0a12; border-radius:12px; }
+  @media (max-width:1300px) { #stage { width:100vw; height:56.25vw; border-radius:0; } }
+
+  .scene { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; opacity:0; z-index:1; transition:opacity 0.5s; }
+  .scene.active { opacity:1; z-index:2; }
+  .scene img.bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  .scene .overlay { position:absolute; inset:0; z-index:1; }
+
+  .scene-content { position:relative; z-index:2; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:60px 100px; gap:20px; width:100%; height:100%; }
+
+  #caption-bar { position:absolute; bottom:80px; left:50%; transform:translateX(-50%); z-index:10; text-align:center; max-width:1050px; width:90%; }
+  #caption-text { font-size:30px; font-weight:600; color:#fff; text-shadow:0 2px 20px rgba(0,0,0,0.85); line-height:1.6; min-height:48px; }
+
+  #source-badge { position:absolute; bottom:24px; right:32px; z-index:10; font-size:11px; color:rgba(255,255,255,0.35); }
+
+  #controls { position:absolute; bottom:20px; left:24px; z-index:10; display:flex; gap:6px; }
+  #controls button {
+    background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12);
+    color:#fff; border-radius:8px; padding:8px 16px; font-size:13px; cursor:pointer;
+    backdrop-filter:blur(10px); transition:background 0.2s;
+  }
+  #controls button:hover { background:rgba(255,255,255,0.18); }
+
+  #progress { position:absolute; top:0; left:0; height:3px; background:linear-gradient(90deg,#4cc9f0,#7c3aed); z-index:20; width:0%; }
+  #time-display { position:absolute; top:10px; right:24px; z-index:20; font-size:12px; color:rgba(255,255,255,0.4); font-variant-numeric:tabular-nums; }
+
+  .scene-label {
+    position:absolute; top:40px; left:60px; z-index:3;
+    font-size:13px; font-weight:600; color:#4cc9f0; letter-spacing:3px; text-transform:uppercase;
+  }
+  .scene-title { font-size:50px; font-weight:800; color:#fff; text-align:center; text-shadow:0 4px 30px rgba(0,0,0,0.6); }
+  .scene-stat { font-size:68px; font-weight:800; color:#4cc9f0; text-shadow:0 0 40px rgba(76,201,240,0.4); }
+  .scene-stat-sub { font-size:22px; font-weight:300; color:rgba(255,255,255,0.6); }
+  .highlight-blue { color:#4cc9f0; font-weight:700; }
+  .highlight-orange { color:#f0883e; font-weight:700; }
+  .highlight-green { color:#48c78e; font-weight:700; }
+
+  .cost-bars { display:flex; flex-direction:column; gap:10px; width:580px; }
+  .cost-bar-row { display:flex; align-items:center; gap:14px; }
+  .cost-bar-label { width:110px; text-align:right; font-size:17px; color:rgba(255,255,255,0.7); font-weight:500; }
+  .cost-bar-track { flex:1; height:30px; background:rgba(255,255,255,0.06); border-radius:6px; overflow:hidden; }
+  .cost-bar-fill { height:100%; border-radius:6px; }
+  .cost-bar-val { width:70px; font-size:15px; font-weight:600; color:#fff; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- SCENE 0: Title (0-10.3s) -->
+  <div id="s0" class="scene active">
+    <img class="bg" src="gb200-img-1.png">
+    <div class="overlay" style="background:radial-gradient(ellipse at center,transparent 40%,rgba(10,10,18,0.85) 100%);"></div>
+    <div class="scene-label">深度拆解</div>
+    <div class="scene-content">
+      <div class="scene-title">一台 GB200 NVL72<br>钱到底花在哪？</div>
+      <div class="scene-stat-sub">$3,000,000 · 人民币超 2,000 万</div>
+    </div>
+  </div>
+
+  <!-- SCENE 1: GPU (10.3-21.4s) -->
+  <div id="s1" class="scene">
+    <img class="bg" src="gb200-img-2.png">
+    <div class="overlay" style="background:radial-gradient(ellipse at center,transparent 30%,rgba(10,10,18,0.85) 100%);"></div>
+    <div class="scene-label">第一大成本</div>
+    <div class="scene-content">
+      <div class="scene-stat">72×</div>
+      <div class="scene-title" style="font-size:38px;">B200 GPU</div>
+      <div class="scene-stat-sub">每张 <span class="highlight-orange">$30,000 – $40,000</span></div>
+      <div class="scene-stat-sub" style="color:#f0883e;">GPU 吞噬总价 <span style="font-size:34px;font-weight:800;">72%</span></div>
+    </div>
+  </div>
+
+  <!-- SCENE 2: BOM Chart (21.4-33.6s) -->
+  <div id="s2" class="scene">
+    <img class="bg" src="gb200-img-3.png">
+    <div class="overlay" style="background:radial-gradient(ellipse at center,transparent 25%,rgba(10,10,18,0.92) 100%);"></div>
+    <div class="scene-label">BOM 成本拆解</div>
+    <div class="scene-content">
+      <div class="cost-bars">
+        <div class="cost-bar-row">
+          <div class="cost-bar-label">GPU</div>
+          <div class="cost-bar-track"><div id="bar-gpu" class="cost-bar-fill" style="width:0%;background:linear-gradient(90deg,#4cc9f0,#7c3aed);"></div></div>
+          <div class="cost-bar-val">72%</div>
+        </div>
+        <div class="cost-bar-row">
+          <div class="cost-bar-label">HBM 内存</div>
+          <div class="cost-bar-track"><div id="bar-mem" class="cost-bar-fill" style="width:0%;background:linear-gradient(90deg,#f0883e,#f6ad55);"></div></div>
+          <div class="cost-bar-val">9%</div>
+        </div>
+        <div class="cost-bar-row">
+          <div class="cost-bar-label">互联 / 交换</div>
+          <div class="cost-bar-track"><div id="bar-net" class="cost-bar-fill" style="width:0%;background:linear-gradient(90deg,#48c78e,#7ee787);"></div></div>
+          <div class="cost-bar-val">5%</div>
+        </div>
+        <div class="cost-bar-row">
+          <div class="cost-bar-label">液冷散热</div>
+          <div class="cost-bar-track"><div id="bar-cool" class="cost-bar-fill" style="width:0%;background:linear-gradient(90deg,#b87fe0,#d2a8ff);"></div></div>
+          <div class="cost-bar-val">5%</div>
+        </div>
+        <div class="cost-bar-row">
+          <div class="cost-bar-label">其他</div>
+          <div class="cost-bar-track"><div id="bar-other" class="cost-bar-fill" style="width:0%;background:rgba(255,255,255,0.12);"></div></div>
+          <div class="cost-bar-val">9%</div>
+        </div>
+      </div>
+      <div class="scene-stat-sub" style="margin-top:12px;font-size:13px;color:rgba(255,255,255,0.35);">来源：Epoch AI · SemiAnalysis · Morgan Stanley（部分为行业估算）</div>
+    </div>
+  </div>
+
+  <!-- SCENE 3: Manufacturing vs Profit (33.6-50.4s) -->
+  <div id="s3" class="scene">
+    <img class="bg" src="gb200-img-4.png">
+    <div class="overlay" style="background:radial-gradient(ellipse at center,transparent 25%,rgba(10,10,18,0.88) 100%);"></div>
+    <div class="scene-label">制造 vs 利润</div>
+    <div class="scene-content">
+      <div class="scene-title" style="font-size:34px;">B200 制造成本仅 <span class="highlight-orange">$6,400</span></div>
+      <div class="scene-stat" style="font-size:52px;color:#f0883e;">毛利率 80%+</div>
+      <div class="scene-stat-sub">每台机柜 NVIDIA 赚超 <span class="highlight-green">$200 万</span> 毛利</div>
+    </div>
+  </div>
+
+  <!-- SCENE 4: CUDA Moat (50.4-91.3s) -->
+  <div id="s4" class="scene">
+    <img class="bg" src="gb200-img-5.png">
+    <div class="overlay" style="background:radial-gradient(ellipse at center,transparent 20%,rgba(10,10,18,0.95) 100%);"></div>
+    <div class="scene-label" style="color:#7c3aed;">真正的大头</div>
+    <div class="scene-content">
+      <div class="scene-title" style="font-size:40px;">CUDA 生态护城河</div>
+      <div class="scene-stat-sub" style="max-width:700px;line-height:1.7;">
+        这部分<span class="highlight-blue">没有物料清单</span><br>
+        却是整张账单里<span class="highlight-orange">最贵的一项</span>
+      </div>
+      <div class="scene-stat-sub" style="color:rgba(255,255,255,0.35);margin-top:10px;font-size:15px;line-height:1.6;">
+        GPU 制造 · 内存 · 散热 · 互联 → 硬件成本<br>
+        CUDA + NVLink + 算力垄断 → <span style="color:rgba(255,255,255,0.55);">无价</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="caption-bar"><div id="caption-text"></div></div>
+  <div id="source-badge">来源：NVIDIA · Morgan Stanley · Tom's Hardware · Epoch AI · SemiAnalysis</div>
+  <div id="progress"></div>
+  <div id="time-display">00:00 / 01:31</div>
+  <div id="controls">
+    <button id="btn-play" onclick="playAudio()">▶ 播放</button>
+    <button id="btn-pause" onclick="pauseAudio()" style="display:none;">⏸ 暂停</button>
+    <button onclick="replayAudio()">↺ 重播</button>
+    <button onclick="toggleMute()" id="btn-mute">🔊</button>
+  </div>
+  <audio id="audio" src="gb200-audio.mp3" preload="auto"></audio>
+</div>
+
+<script>
+  const audio = document.getElementById('audio');
+  const captionEl = document.getElementById('caption-text');
+  const progressEl = document.getElementById('progress');
+  const timeDisp = document.getElementById('time-display');
+  let playing = false, rafId;
+  const DURATION = 91.26;
+
+  // Exact VTT-derived captions: [start_ms, end_ms, "text"]
+  const captions = [
+    [100, 7332, "一台英伟达GB200 NVL72 AI机柜，价格300万美元，折合人民币超过2000万。"],
+    [7282, 9021, "但钱到底花在哪？"],
+    [9021, 10326, "今天拆开看。"],
+    [10326, 12847, "首先，最贵的是GPU。"],
+    [12847, 21413, "每张B200售价3到4万美元，72张加起来，光GPU就吃掉220万到290万美元，占总价七成以上。"],
+    [21413, 23608, "但B200的制造成本呢？"],
+    [23608, 29326, "代工厂台积电的报价显示，两颗逻辑芯片加封装，大约6400美元。"],
+    [29326, 33597, "也就是说，英伟达每颗GPU的毛利率超过百分之八十。"],
+    [33597, 36021, "第二是HBM3e内存。"],
+    [36021, 44293, "整个机柜配有13.4太字节高带宽内存，按每GB 15到20美元算，内存成本就要20到27万美元。"],
+    [44293, 48380, "但NVIDIA卖的是系统整合价，这部分利润更高。"],
+    [48380, 50413, "第三是互联和散热。"],
+    [50413, 56880, "NVLink交换机连接72颗GPU，加上5184根铜缆，估计5到10万美元。"],
+    [56880, 59913, "液冷散热系统每机柜约五万美元。"],
+    [59913, 63836, "加上电源模块、机柜框架，又是十几万美元。"],
+    [63836, 69510, "换句话说，每卖一台GB200机柜，英伟达能赚超过200万美元毛利。"],
+    [69510, 82445, "GPU制造、内存、冷却、互联占了大部分硬件成本，但真正的大头，是英伟达构建的CUDA生态护城河和算力垄断——这部分没有物料清单，却是整张账单里最贵的。"],
+    [82445, 88989, "数据来源：NVIDIA官网、Morgan Stanley、Tom's Hardware、Epoch AI、SemiAnalysis。"],
+    [88989, 91260, "部分数字为行业估算。"]
+  ];
+
+  // Scene switch points in seconds (mapped to content)
+  // S0: Title (0-10.3)  S1: GPU (10.3-21.4)  S2: BOM chart (21.4-33.6)
+  // S3: Profit (33.6-50.4)  S4: CUDA moat (50.4-91.3)
+  const sceneSwitches = [
+    { t: 0,     scene: 0 },
+    { t: 10.3,  scene: 1 },  // "首先最贵的是GPU" starts
+    { t: 21.4,  scene: 2 },  // "B200制造成本" transitions to BOM
+    { t: 33.6,  scene: 3 },  // "毛利率80%" → manufacturing vs profit
+    { t: 50.4,  scene: 4 },  // "互联散热" wraps up, CUDA moat starts
+  ];
+  let currentScene = 0;
+
+  function showScene(idx) {
+    document.querySelectorAll('.scene').forEach((el,i) => el.classList.toggle('active', i===idx));
+    if (idx === 2) {
+      // Animate bars on scene 2 activate
+      setTimeout(() => {
+        document.getElementById('bar-gpu').style.width = '72%';
+        document.getElementById('bar-mem').style.width = '9%';
+        document.getElementById('bar-net').style.width = '5%';
+        document.getElementById('bar-cool').style.width = '5%';
+        document.getElementById('bar-other').style.width = '9%';
+      }, 500);
+    }
+  }
+
+  function fmtTime(s) {
+    const m = Math.floor(s/60), sec = Math.floor(s%60);
+    return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+  }
+
+  function update() {
+    if (!playing) return;
+    const t = audio.currentTime;
+    const ms = t * 1000;
+    progressEl.style.width = (t / DURATION * 100) + '%';
+    timeDisp.textContent = fmtTime(t) + ' / ' + fmtTime(DURATION);
+
+    // Scene
+    for (let i = sceneSwitches.length-1; i >= 0; i--) {
+      if (t >= sceneSwitches[i].t) {
+        if (currentScene !== i) { currentScene = i; showScene(sceneSwitches[i].scene); }
+        break;
+      }
+    }
+
+    // Caption
+    let text = '';
+    for (const [startMs, endMs, caption] of captions) {
+      if (ms >= startMs && ms <= endMs + 200) { text = caption; break; }
+    }
+    captionEl.textContent = text;
+
+    rafId = requestAnimationFrame(update);
+  }
+
+  function playAudio() {
+    audio.currentTime = audio.currentTime || 0;
+    audio.play();
+    playing = true;
+    document.getElementById('btn-play').style.display = 'none';
+    document.getElementById('btn-pause').style.display = '';
+    currentScene = -1;
+    rafId = requestAnimationFrame(update);
+  }
+
+  function pauseAudio() {
+    audio.pause();
+    playing = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    document.getElementById('btn-play').style.display = '';
+    document.getElementById('btn-pause').style.display = 'none';
+  }
+
+  function replayAudio() {
+    audio.currentTime = 0;
+    currentScene = -1;
+    document.querySelectorAll('.cost-bar-fill').forEach(b => b.style.width = '0%');
+    playAudio();
+  }
+
+  function toggleMute() {
+    audio.muted = !audio.muted;
+    document.getElementById('btn-mute').textContent = audio.muted ? '🔇' : '🔊';
+  }
+
+  audio.addEventListener('ended', () => {
+    playing = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    progressEl.style.width = '100%';
+    timeDisp.textContent = fmtTime(DURATION) + ' / ' + fmtTime(DURATION);
+    document.getElementById('btn-play').style.display = '';
+    document.getElementById('btn-pause').style.display = 'none';
+  });
+
+  showScene(0);
+</script>
+</body>
+</html>

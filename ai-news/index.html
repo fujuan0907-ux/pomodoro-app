@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本周 AI 五大新闻 · 一分钟速览</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #0d1117;
+            color: #c9d1d9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .container { max-width: 680px; width: 100%; }
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .header .badge {
+            display: inline-block;
+            background: #238636;
+            color: #fff;
+            font-size: 13px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+        .header h1 {
+            font-size: 28px;
+            color: #f0f6fc;
+            margin-bottom: 6px;
+        }
+        .header .date {
+            color: #8b949e;
+            font-size: 14px;
+        }
+
+        /* Audio Player */
+        .player {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 28px;
+        }
+        .player audio {
+            width: 100%;
+            margin-bottom: 16px;
+            border-radius: 8px;
+        }
+        .player-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #8b949e;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+        .player-label .dot {
+            width: 8px; height: 8px;
+            background: #f85149;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        .player .meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: #8b949e;
+        }
+        .player .meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Script */
+        .script {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 16px;
+            padding: 28px;
+        }
+        .script h2 {
+            font-size: 18px;
+            color: #f0f6fc;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #30363d;
+        }
+        .script .item {
+            margin-bottom: 18px;
+            padding-left: 16px;
+            border-left: 3px solid #30363d;
+        }
+        .item:nth-child(2) { border-color: #f0883e; }
+        .item:nth-child(3) { border-color: #58a6ff; }
+        .item:nth-child(4) { border-color: #d2a8ff; }
+        .item:nth-child(5) { border-color: #7ee787; }
+        .item:nth-child(6) { border-color: #f778ba; }
+        .item .num {
+            font-size: 12px;
+            font-weight: bold;
+            color: #8b949e;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .item .text {
+            font-size: 15px;
+            color: #c9d1d9;
+            line-height: 1.7;
+        }
+        .highlight {
+            color: #f0883e;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 32px;
+            font-size: 13px;
+            color: #484f58;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="badge">🔴 LIVE · 1 分钟速览</div>
+            <h1>本周 AI 五大新闻</h1>
+            <p class="date">2026年5月24日 — 5月30日</p>
+        </header>
+
+        <div class="player">
+            <div class="player-label">
+                <span class="dot"></span> AI 语音播报 · 晓晓
+            </div>
+            <audio controls autoplay>
+                <source src="ai-news-1min.mp3" type="audio/mpeg">
+                您的浏览器不支持音频播放
+            </audio>
+            <div class="meta">
+                <span>⏱ 约 1 分钟</span>
+                <span>🎙 微软 Edge TTS</span>
+                <span>📡 来源：Tavily/Brave Search</span>
+            </div>
+        </div>
+
+        <div class="script">
+            <h2>📝 口播文稿</h2>
+            <div class="item">
+                <div class="num">第一条</div>
+                <div class="text">Anthropic估值冲到<span class="highlight">9650亿美元</span>，超越OpenAI成全球最有价值AI公司，万亿时代来了。</div>
+            </div>
+            <div class="item">
+                <div class="num">第二条</div>
+                <div class="text">Google I/O放大招：<span class="highlight">Gemini Spark</span> 24小时AI管家每月100美元，文字转视频的<span class="highlight">Gemini Omni</span>，还有秋季上市的<span class="highlight">AI眼镜</span>。</div>
+            </div>
+            <div class="item">
+                <div class="num">第三条</div>
+                <div class="text">OpenAI招聘<span class="highlight">"自我进化"研究员</span>，年薪44.5万美元。正在认真准备AI自己训练自己，AGI不再是科幻。</div>
+            </div>
+            <div class="item">
+                <div class="num">第四条</div>
+                <div class="text">Apple注册<span class="highlight">genai</span>域名，WWDC马上来，Siri终于可能要变聪明了。</div>
+            </div>
+            <div class="item">
+                <div class="num">第五条</div>
+                <div class="text">AI科学家被泼冷水：能助攻科研，但<span class="highlight">替代人类科学家</span>还差得远。</div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            Powered by Pi Coding Agent · Edge-TTS · 2026
+        </footer>
+    </div>
+</body>
+</html>
